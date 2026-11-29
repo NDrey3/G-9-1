@@ -471,6 +471,7 @@ textarea {
   font-size: 14px;
   line-height: 20px;
   position: relative;
+  transition: background-color 0.3s ease-in;
 }
 .btn:hover:not(.btn--xl), .btn:focus-visible:not(.btn--xl) {
   background-color: #3356D7;
@@ -484,9 +485,11 @@ textarea {
   line-height: 20px;
   letter-spacing: -0.02em;
   border-radius: 16px;
+  transition: background-color 0.3s ease-in;
 }
 .btn--xl:hover, .btn--xl:focus-visible {
   background: linear-gradient(270deg, #9548BD 0%, #547CCB 100%);
+  transition: background-color 0.3s ease-in;
 }
 .btn__text {
   position: relative;
