@@ -10,19 +10,19 @@
 
   &__field {
     &:checked {
-      + #{$root}__label::before {
+      +#{$root}__label::before {
         background-color: $color-royal-blue-1;
         border-color: $color-royal-blue-1;
       }
 
-      + #{$root}__label #{$root}__icon-check {
+      +#{$root}__label #{$root}__icon-check {
         opacity: 1;
       }
     }
 
     &:hover,
     &:focus-visible {
-      + #{$root}__label::before {
+      +#{$root}__label::before {
         border-color: $color-pelorous;
       }
     }
@@ -43,6 +43,7 @@
       height: 20px;
       border: 1px solid $color-link-water;
       border-radius: 4px;
+      transition: border-color $transition-300, background-color $transition-300;
     }
   }
 
@@ -52,6 +53,7 @@
     top: 4px;
     opacity: 0;
     color: $color-summer-sky;
+    transition: opacity $transition-300;
   }
 
   &__text {

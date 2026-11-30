@@ -471,13 +471,12 @@ textarea {
   font-size: 14px;
   line-height: 20px;
   position: relative;
-  transition: background-color 0.3s ease-in;
+  transition: background-color ease-in 0.3s;
 }
 .btn:hover:not(.btn--xl), .btn:focus-visible:not(.btn--xl) {
   background-color: #3356D7;
 }
 .btn--xl {
-  background: #9548BD;
   padding: 18px;
   width: 276px;
   font-weight: 700;
@@ -485,11 +484,22 @@ textarea {
   line-height: 20px;
   letter-spacing: -0.02em;
   border-radius: 16px;
-  transition: background-color 0.3s ease-in;
+  background: #9548BD;
 }
-.btn--xl:hover, .btn--xl:focus-visible {
+.btn--xl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(270deg, #9548BD 0%, #547CCB 100%);
-  transition: background-color 0.3s ease-in;
+  border-radius: 16px;
+  transition: opacity ease-in 0.6s;
+  opacity: 1;
+}
+.btn--xl:hover::before, .btn--xl:focus-visible::before {
+  opacity: 0;
 }
 .btn__text {
   position: relative;
@@ -529,6 +539,7 @@ textarea {
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
+  transition: border-color ease-in 0.3s;
 }
 .custom-radio-payment__label::after {
   content: "";
@@ -539,6 +550,7 @@ textarea {
   height: 24px;
   border: 2px solid #259DD6;
   border-radius: 50%;
+  transition: background-color ease-in 0.3s;
 }
 .custom-radio-payment__box {
   display: flex;
@@ -566,6 +578,7 @@ textarea {
   opacity: 0;
   pointer-events: none;
   color: #ffffff;
+  transition: opacity ease-in 0.3s;
 }
 
 .custom-checkbox {
@@ -602,6 +615,7 @@ textarea {
   height: 20px;
   border: 1px solid #C7CED3;
   border-radius: 4px;
+  transition: border-color ease-in 0.3s, background-color ease-in 0.3s;
 }
 .custom-checkbox__icon-check {
   position: absolute;
@@ -609,6 +623,7 @@ textarea {
   top: 4px;
   opacity: 0;
   color: #259DD6;
+  transition: opacity ease-in 0.3s;
 }
 .custom-checkbox__text {
   margin: 0 auto 0 0;
@@ -645,6 +660,7 @@ textarea {
   line-height: 16px;
   outline: none;
   padding: 0 56px 0 16px;
+  transition: border-color ease-in 0.3s;
 }
 .custom-input__field::-moz-placeholder {
   color: #8F939F;
@@ -653,13 +669,13 @@ textarea {
   color: #8F939F;
 }
 .custom-input__field:hover, .custom-input__field:focus-visible {
-  border-color: #3356D7;
+  border-color: #9548BD;
 }
-.custom-input__field:hover ~ .custom-input__icon, .custom-input__field:focus-visible ~ .custom-input__icon {
-  color: #3356D7;
-}
-.custom-input__field:hover ~ .custom-input__button, .custom-input__field:focus-visible ~ .custom-input__button {
-  color: #3356D7;
+.custom-input__field:hover ~ .custom-input__icon,
+.custom-input__field:hover ~ .custom-input__button, .custom-input__field:focus-visible ~ .custom-input__icon,
+.custom-input__field:focus-visible ~ .custom-input__button {
+  color: #9548BD;
+  transform: scale(1.1);
 }
 .custom-input__label {
   background-color: #ffffff;
@@ -686,6 +702,11 @@ textarea {
   position: absolute;
   right: 16px;
   top: 10px;
+  transition: color ease-in 0.3s, transform ease-in 0.3s;
+}
+.custom-input__button:hover, .custom-input__button:focus-visible {
+  color: #9548BD;
+  transform: scale(1.1);
 }
 .custom-input__icon {
   color: #8F939F;
@@ -693,6 +714,7 @@ textarea {
   position: absolute;
   right: 16px;
   top: 10px;
+  transition: color ease-in 0.3s, transform ease-in 0.3s;
 }
 .custom-input__error {
   color: #F6514B;
@@ -710,6 +732,7 @@ textarea {
   font-weight: 500;
   gap: 4px;
   line-height: 18px;
+  transition: color ease-in 0.3s;
 }
 .link:hover, .link:focus-visible {
   color: #259DD6;
@@ -723,9 +746,11 @@ textarea {
   -webkit-text-decoration-skip-ink: none;
           text-decoration-skip-ink: none;
   text-underline-offset: 2px;
+  transition: color ease-in 0.3s, text-underline-offset ease-in 0.3s;
 }
 .link--xs:hover, .link--xs:focus-visible {
   color: #9D1881;
+  text-underline-offset: 4px;
 }
 .link--s {
   color: #259DD6;
@@ -733,8 +758,14 @@ textarea {
   font-weight: 600;
   line-height: 16px;
 }
+.link--s svg {
+  transition: transform ease-in 0.3s;
+}
 .link--s:hover, .link--s:focus-visible {
   color: #9D1881;
+}
+.link--s:hover svg, .link--s:focus-visible svg {
+  transform: translateX(5px);
 }
 .link--m {
   font-size: 13px;
@@ -768,6 +799,7 @@ textarea {
   justify-content: center;
   background-color: #E2E4E8;
   border-radius: 50%;
+  transition: background-color ease-in 0.3s;
 }
 .social__link:hover, .social__link:focus-visible {
   background-color: #DBDBDD;
@@ -801,6 +833,7 @@ textarea {
   bottom: 39px;
   left: 148px;
   position: absolute;
+  transition: transform ease-in 0.3s;
 }
 .subscribe-card__btn {
   margin: auto 0 0;
@@ -855,6 +888,7 @@ textarea {
 }
 .advantage-card__icon {
   flex-shrink: 0;
+  transition: transform ease-in 0.3s;
 }
 
 .card-news {
@@ -894,9 +928,11 @@ textarea {
   position: absolute;
   top: 0;
   width: 100%;
+  transition: opacity ease-in 0.3s;
 }
 .card-news__image {
   width: 100%;
+  transition: transform ease-in 0.3s;
 }
 .card-news__content {
   padding: 20px 0 0;
@@ -924,6 +960,7 @@ textarea {
   font-weight: 700;
   line-height: 24px;
   margin: 0 0 8px 0;
+  transition: color ease-in 0.3s;
 }
 .card-news__text {
   font-size: 15px;
@@ -966,6 +1003,7 @@ textarea {
   margin: 0 0 auto 0;
   padding: 0;
   position: relative;
+  transition: color ease-in 0.3s;
 }
 .rating-card__value::after {
   background-color: #476BF0;
@@ -977,6 +1015,7 @@ textarea {
   transform: scale(0, 1);
   transform-origin: left;
   width: 100%;
+  transition: transform ease-in 0.3s;
 }
 .rating-card__value:hover, .rating-card__value:focus-visible {
   color: #2F54DF;
@@ -996,6 +1035,7 @@ textarea {
   align-items: center;
   color: #476BF0;
   display: flex;
+  transition: color ease-in 0.3s;
 }
 .rating-card__link:hover, .rating-card__link:focus-visible {
   color: #2F54DF;
@@ -1007,4 +1047,5 @@ textarea {
   height: 16px;
   margin: 0 0 0 4px;
   width: 16px;
+  transition: transform ease-in 0.3s;
 }/*# sourceMappingURL=style.css.map */

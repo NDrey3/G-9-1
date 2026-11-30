@@ -29,6 +29,7 @@
     bottom: 39px;
     left: 148px;
     position: absolute;
+    transition: transform $transition-300;
   }
 
   &__btn {
@@ -37,7 +38,7 @@
 
     &:hover,
     &:focus-visible {
-      ~ #{$root}__icon {
+      ~#{$root}__icon {
         transform: translate(-5px, 5px);
       }
     }

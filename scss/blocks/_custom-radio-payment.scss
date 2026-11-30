@@ -9,15 +9,16 @@
   }
 
   &__field {
+
     &:hover,
     &:focus-visible {
-      + #{$root}__label {
+      +#{$root}__label {
         border-color: $color-summer-sky;
       }
     }
 
     &:checked {
-      + #{$root}__label {
+      +#{$root}__label {
         border-color: $color-summer-sky;
 
         #{$root}__icon {
@@ -43,6 +44,7 @@
     border: 2px solid $color-solitude;
     cursor: pointer;
     user-select: none;
+    transition: border-color $transition-300;
 
     &::after {
       content: "";
@@ -53,6 +55,7 @@
       height: 24px;
       border: 2px solid $color-summer-sky;
       border-radius: 50%;
+      transition: background-color $transition-300;
     }
   }
 
@@ -88,7 +91,6 @@
     opacity: 0;
     pointer-events: none;
     color: $color-white;
+    transition: opacity $transition-300;
   }
 }
-
-

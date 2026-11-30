@@ -31,6 +31,7 @@
     line-height: 16px;
     outline: none;
     padding: 0 56px 0 16px;
+    transition: border-color $transition-300;
 
     &::placeholder {
       color: $color-manatee;
@@ -38,14 +39,12 @@
 
     &:hover,
     &:focus-visible {
-      border-color: $color-free-speech-blue;
+      border-color: $color-deep-lilac;
 
-      ~ #{$root}__icon {
-        color: $color-free-speech-blue;
-      }
-
-      ~ #{$root}__button {
-        color: $color-free-speech-blue;
+      ~#{$root}__icon,
+      ~#{$root}__button {
+        color: $color-deep-lilac;
+        transform: scale(1.1);
       }
     }
   }
@@ -74,6 +73,13 @@
     position: absolute;
     right: 16px;
     top: 10px;
+    transition: color $transition-300, transform $transition-300;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-deep-lilac;
+      transform: scale(1.1);
+    }
   }
 
   &__icon {
@@ -82,6 +88,7 @@
     position: absolute;
     right: 16px;
     top: 10px;
+    transition: color $transition-300, transform $transition-300;
   }
 
   &__error {

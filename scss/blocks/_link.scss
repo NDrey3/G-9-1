@@ -6,6 +6,7 @@
   font-weight: 500;
   gap: 4px;
   line-height: 18px;
+  transition: color $transition-300;
 
   &:hover,
   &:focus-visible {
@@ -20,10 +21,12 @@
     text-decoration: underline;
     text-decoration-skip-ink: none;
     text-underline-offset: 2px;
+    transition: color $transition-300, text-underline-offset $transition-300;
 
     &:hover,
     &:focus-visible {
       color: $color-dark-purple;
+      text-underline-offset: 4px;
     }
   }
 
@@ -33,9 +36,17 @@
     font-weight: 600;
     line-height: 16px;
 
+    & svg {
+      transition: transform $transition-300;
+    }
+
     &:hover,
     &:focus-visible {
       color: $color-dark-purple;
+
+      & svg {
+        transform: translateX(5px);
+      }
     }
   }
 

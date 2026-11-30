@@ -13,7 +13,7 @@
   font-size: 14px;
   line-height: 20px;
   position: relative;
-  transition: background-color 0.3s ease-in;
+  transition: background-color $transition-300;
 
   &:hover,
   &:focus-visible {
@@ -23,7 +23,7 @@
   }
 
   &--xl {
-    background: $color-deep-lilac;
+
     padding: 18px;
     width: 276px;
     font-weight: 700;
@@ -31,12 +31,24 @@
     line-height: 20px;
     letter-spacing: -0.02em;
     border-radius: 16px;
-  transition: background-color 0.3s ease-in;
+    background: $color-deep-lilac;
 
-    &:hover,
-    &:focus-visible {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(270deg, #9548BD 0%, #547CCB 100%);
-        transition: background-color 0.3s ease-in;
+      border-radius: 16px;
+      transition: opacity $transition-600;
+      opacity: 1;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      opacity: 0;
     }
   }
 
